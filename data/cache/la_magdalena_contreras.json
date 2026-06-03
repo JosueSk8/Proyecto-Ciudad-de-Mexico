@@ -1,0 +1,24 @@
+{
+  "alcaldia": "La Magdalena Contreras",
+  "base": {
+    "ha_bosque": 2863.35,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 954.4499999999999,
+    "ha_pastizal": 636.3000000000001,
+    "ha_agua": 127.26,
+    "ha_suelo_desnudo": 190.89,
+    "total_ha": 6363
+  },
+  "actual": {
+    "ha_bosque": 2720.1825,
+    "ha_deforestado": 143.1675,
+    "ha_urbano": 1011.7169999999999,
+    "ha_pastizal": 636.3000000000001,
+    "ha_agua": 127.26,
+    "ha_suelo_desnudo": 276.79049999999995,
+    "total_ha": 6363
+  },
+  "delta_ha": -143.1675,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Azcapotzalco",
+  "base": {
+    "ha_bosque": 167.5,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 2680.0,
+    "ha_pastizal": 335.0,
+    "ha_agua": 67.0,
+    "ha_suelo_desnudo": 100.5,
+    "total_ha": 3350
+  },
+  "actual": {
+    "ha_bosque": 159.125,
+    "ha_deforestado": 8.375,
+    "ha_urbano": 2683.35,
+    "ha_pastizal": 335.0,
+    "ha_agua": 67.0,
+    "ha_suelo_desnudo": 105.525,
+    "total_ha": 3350
+  },
+  "delta_ha": -8.375,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

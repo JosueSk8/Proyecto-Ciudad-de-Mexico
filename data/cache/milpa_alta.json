@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Milpa Alta",
+  "base": {
+    "ha_bosque": 12808.800000000001,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 4269.599999999999,
+    "ha_pastizal": 2846.4,
+    "ha_agua": 569.28,
+    "ha_suelo_desnudo": 853.92,
+    "total_ha": 28464
+  },
+  "actual": {
+    "ha_bosque": 12168.36,
+    "ha_deforestado": 640.44,
+    "ha_urbano": 4525.776,
+    "ha_pastizal": 2846.4,
+    "ha_agua": 569.28,
+    "ha_suelo_desnudo": 1238.184,
+    "total_ha": 28464
+  },
+  "delta_ha": -640.44,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

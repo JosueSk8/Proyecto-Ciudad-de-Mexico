@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Tlalpan",
+  "base": {
+    "ha_bosque": 14141.7,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 4713.9,
+    "ha_pastizal": 3142.6000000000004,
+    "ha_agua": 628.52,
+    "ha_suelo_desnudo": 942.78,
+    "total_ha": 31426
+  },
+  "actual": {
+    "ha_bosque": 13434.615,
+    "ha_deforestado": 707.085,
+    "ha_urbano": 4996.7339999999995,
+    "ha_pastizal": 3142.6000000000004,
+    "ha_agua": 628.52,
+    "ha_suelo_desnudo": 1367.031,
+    "total_ha": 31426
+  },
+  "delta_ha": -707.085,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

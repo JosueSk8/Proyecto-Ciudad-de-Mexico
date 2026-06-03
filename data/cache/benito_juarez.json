@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Benito Juárez",
+  "base": {
+    "ha_bosque": 133.4,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 2134.4,
+    "ha_pastizal": 266.8,
+    "ha_agua": 53.36,
+    "ha_suelo_desnudo": 80.03999999999999,
+    "total_ha": 2668
+  },
+  "actual": {
+    "ha_bosque": 126.73,
+    "ha_deforestado": 6.670000000000001,
+    "ha_urbano": 2137.068,
+    "ha_pastizal": 266.8,
+    "ha_agua": 53.36,
+    "ha_suelo_desnudo": 84.04199999999999,
+    "total_ha": 2668
+  },
+  "delta_ha": -6.670000000000001,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

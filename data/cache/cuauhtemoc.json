@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Cuauhtémoc",
+  "base": {
+    "ha_bosque": 162.45000000000002,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 2599.2000000000003,
+    "ha_pastizal": 324.90000000000003,
+    "ha_agua": 64.98,
+    "ha_suelo_desnudo": 97.47,
+    "total_ha": 3249
+  },
+  "actual": {
+    "ha_bosque": 154.32750000000001,
+    "ha_deforestado": 8.1225,
+    "ha_urbano": 2602.449,
+    "ha_pastizal": 324.90000000000003,
+    "ha_agua": 64.98,
+    "ha_suelo_desnudo": 102.3435,
+    "total_ha": 3249
+  },
+  "delta_ha": -8.1225,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

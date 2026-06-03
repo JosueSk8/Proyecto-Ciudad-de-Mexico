@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Coyoacán",
+  "base": {
+    "ha_bosque": 269.65000000000003,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 4314.400000000001,
+    "ha_pastizal": 539.3000000000001,
+    "ha_agua": 107.86,
+    "ha_suelo_desnudo": 161.79,
+    "total_ha": 5393
+  },
+  "actual": {
+    "ha_bosque": 256.1675,
+    "ha_deforestado": 13.482500000000002,
+    "ha_urbano": 4319.793000000001,
+    "ha_pastizal": 539.3000000000001,
+    "ha_agua": 107.86,
+    "ha_suelo_desnudo": 169.8795,
+    "total_ha": 5393
+  },
+  "delta_ha": -13.482500000000002,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

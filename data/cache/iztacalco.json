@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Iztacalco",
+  "base": {
+    "ha_bosque": 115.7,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 1851.2,
+    "ha_pastizal": 231.4,
+    "ha_agua": 46.28,
+    "ha_suelo_desnudo": 69.42,
+    "total_ha": 2314
+  },
+  "actual": {
+    "ha_bosque": 109.91499999999999,
+    "ha_deforestado": 5.785,
+    "ha_urbano": 1853.5140000000001,
+    "ha_pastizal": 231.4,
+    "ha_agua": 46.28,
+    "ha_suelo_desnudo": 72.891,
+    "total_ha": 2314
+  },
+  "delta_ha": -5.785,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

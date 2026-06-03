@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Cuajimalpa de Morelos",
+  "base": {
+    "ha_bosque": 3205.35,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 1068.45,
+    "ha_pastizal": 712.3000000000001,
+    "ha_agua": 142.46,
+    "ha_suelo_desnudo": 213.69,
+    "total_ha": 7123
+  },
+  "actual": {
+    "ha_bosque": 3045.0825,
+    "ha_deforestado": 160.2675,
+    "ha_urbano": 1132.557,
+    "ha_pastizal": 712.3000000000001,
+    "ha_agua": 142.46,
+    "ha_suelo_desnudo": 309.8505,
+    "total_ha": 7123
+  },
+  "delta_ha": -160.2675,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

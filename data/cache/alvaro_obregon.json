@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Álvaro Obregón",
+  "base": {
+    "ha_bosque": 474.90000000000003,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 7598.400000000001,
+    "ha_pastizal": 949.8000000000001,
+    "ha_agua": 189.96,
+    "ha_suelo_desnudo": 284.94,
+    "total_ha": 9498
+  },
+  "actual": {
+    "ha_bosque": 451.15500000000003,
+    "ha_deforestado": 23.745000000000005,
+    "ha_urbano": 7607.898,
+    "ha_pastizal": 949.8000000000001,
+    "ha_agua": 189.96,
+    "ha_suelo_desnudo": 299.187,
+    "total_ha": 9498
+  },
+  "delta_ha": -23.745000000000005,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

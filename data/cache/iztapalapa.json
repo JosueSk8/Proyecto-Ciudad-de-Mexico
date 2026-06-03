@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Iztapalapa",
+  "base": {
+    "ha_bosque": 566.1,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 9057.6,
+    "ha_pastizal": 1132.2,
+    "ha_agua": 226.44,
+    "ha_suelo_desnudo": 339.65999999999997,
+    "total_ha": 11322
+  },
+  "actual": {
+    "ha_bosque": 537.795,
+    "ha_deforestado": 28.305000000000003,
+    "ha_urbano": 9068.922,
+    "ha_pastizal": 1132.2,
+    "ha_agua": 226.44,
+    "ha_suelo_desnudo": 356.643,
+    "total_ha": 11322
+  },
+  "delta_ha": -28.305000000000003,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

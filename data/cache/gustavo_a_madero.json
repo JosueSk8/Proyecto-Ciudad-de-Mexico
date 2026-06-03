@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Gustavo A. Madero",
+  "base": {
+    "ha_bosque": 437.25,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 6996.0,
+    "ha_pastizal": 874.5,
+    "ha_agua": 174.9,
+    "ha_suelo_desnudo": 262.34999999999997,
+    "total_ha": 8745
+  },
+  "actual": {
+    "ha_bosque": 415.3875,
+    "ha_deforestado": 21.8625,
+    "ha_urbano": 7004.745,
+    "ha_pastizal": 874.5,
+    "ha_agua": 174.9,
+    "ha_suelo_desnudo": 275.4675,
+    "total_ha": 8745
+  },
+  "delta_ha": -21.8625,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Venustiano Carranza",
+  "base": {
+    "ha_bosque": 168.15,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 2690.4,
+    "ha_pastizal": 336.3,
+    "ha_agua": 67.26,
+    "ha_suelo_desnudo": 100.89,
+    "total_ha": 3363
+  },
+  "actual": {
+    "ha_bosque": 159.7425,
+    "ha_deforestado": 8.4075,
+    "ha_urbano": 2693.763,
+    "ha_pastizal": 336.3,
+    "ha_agua": 67.26,
+    "ha_suelo_desnudo": 105.9345,
+    "total_ha": 3363
+  },
+  "delta_ha": -8.4075,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}

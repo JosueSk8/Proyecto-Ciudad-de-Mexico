@@ -1,0 +1,24 @@
+{
+  "alcaldia": "Miguel Hidalgo",
+  "base": {
+    "ha_bosque": 230.55,
+    "ha_deforestado": 0.0,
+    "ha_urbano": 3688.8,
+    "ha_pastizal": 461.1,
+    "ha_agua": 92.22,
+    "ha_suelo_desnudo": 138.32999999999998,
+    "total_ha": 4611
+  },
+  "actual": {
+    "ha_bosque": 219.0225,
+    "ha_deforestado": 11.527500000000002,
+    "ha_urbano": 3693.411,
+    "ha_pastizal": 461.1,
+    "ha_agua": 92.22,
+    "ha_suelo_desnudo": 145.2465,
+    "total_ha": 4611
+  },
+  "delta_ha": -11.527500000000002,
+  "delta_pct": -5.0,
+  "png_comparativa_url": null
+}
