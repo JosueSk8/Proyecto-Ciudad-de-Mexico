@@ -1,36 +1,55 @@
-from fastapi import APIRouter
+import ee
+from fastapi import APIRouter, HTTPException
+from app.knn import ClasificadorDeforestacion
 
 router = APIRouter()
 
+import ee
+import traceback # 1. Agregamos esta librería nativa de Python
+from fastapi import APIRouter, HTTPException
+from app.knn import ClasificadorDeforestacion
+
+router = APIRouter()
+
+try:
+    ee.Initialize(project='cdmx-verde-sistema')
+except Exception as e:
+    print("Advertencia: No se pudo inicializar Earth Engine.", e)
+
 @router.get("/comparativa")
 def get_comparativa(alcaldia: str):
-    # Simulamos datos matemáticos para probar la interfaz
-    base_bosque = 5000.0 if alcaldia != "Milpa Alta" else 15000.0
-    return {
-        "alcaldia": alcaldia,
-        "base": {
-            "ha_bosque": base_bosque,
-            "ha_deforestado": 0.0,
-            "ha_urbano": 2000.0,
-            "ha_pastizal": 1000.0,
-            "ha_agua": 50.0,
-            "ha_suelo_desnudo": 300.0,
-            "total_ha": base_bosque + 3350.0
-        },
-        "actual": {
-            "ha_bosque": base_bosque * 0.95, # Simulamos pérdida de bosque
-            "ha_deforestado": base_bosque * 0.05,
-            "ha_urbano": 2100.0,
-            "ha_pastizal": 950.0,
-            "ha_agua": 48.0,
-            "ha_suelo_desnudo": 302.0,
-            "total_ha": base_bosque + 3350.0
-        },
-        "delta_ha": -(base_bosque * 0.05),
-        "delta_pct": -5.0,
-        "png_comparativa_url": None
-    }
+    try:
+        clasificador = ClasificadorDeforestacion(alcaldia=alcaldia, anio_base=2016, anio_actual=2024)
+        resultados = clasificador.calcular_estadisticas() 
+        
+        return {
+            "alcaldia": alcaldia,
+            "base": resultados["base"],
+            "actual": resultados["actual"],
+            "delta_ha": resultados["delta_ha"],
+            "delta_pct": resultados["delta_pct"],
+            "png_comparativa_url": resultados.get("png_comparativa_url")
+        }
+    except Exception as e:
+        # 2. Imprimimos el error completo con pelos y señales en la terminal
+        print(f"\n--- ERROR AL PROCESAR {alcaldia} ---")
+        traceback.print_exc() 
+        print("-----------------------------------\n")
+        raise HTTPException(status_code=500, detail=f"Error procesando la imagen: {str(e)}")
 
+# ... (deja tu función get_perdida igual por ahora) ...
 @router.get("/perdida")
 def get_perdida(alcaldia: str):
-    return {"alcaldia": alcaldia, "puntos": [], "total": 0}
+    try:
+        clasificador = ClasificadorDeforestacion(alcaldia=alcaldia, anio_base=2016, anio_actual=2024)
+        
+        # Extraemos las coordenadas matemáticas exactas
+        puntos_reales = clasificador.obtener_puntos_perdida()
+        
+        return {
+            "alcaldia": alcaldia, 
+            "puntos": puntos_reales, 
+            "total": len(puntos_reales)
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error calculando puntos: {str(e)}")

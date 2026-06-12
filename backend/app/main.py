@@ -7,7 +7,7 @@ from app.database import create_db_and_tables
 # IMPORTANTE: Asegúrate de tener los 3 routers aquí
 from app.routers import jobs, alcaldias, cobertura 
 
-clasificador = ClasificadorDeforestacion(k_vecinos=5)
+#clasificador = ClasificadorDeforestacion(k_vecinos=5)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

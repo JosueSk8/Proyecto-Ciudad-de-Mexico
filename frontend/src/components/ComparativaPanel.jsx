@@ -1,4 +1,11 @@
-export default function ComparativaPanel({ comparativa }) {
+import { useState } from 'react'
+import { descargarCSV, descargarGeoJSON } from '../descargas.js'
+
+// Asegúrate de pasar "puntosPerdida" desde App.jsx a este componente también
+export default function ComparativaPanel({ comparativa, puntosPerdida = [] }) {
+  // Estado para controlar qué pestaña se está viendo
+  const [vista, setVista] = useState('datos') // 'datos' o 'imagenes'
+
   if (!comparativa) return null
 
   const { alcaldia, base, actual, delta_ha, delta_pct, png_comparativa_url } = comparativa
@@ -11,22 +18,77 @@ export default function ComparativaPanel({ comparativa }) {
     }}>
       <div style={{
         padding: '12px 20px', borderBottom: '1px solid #e0e0d8',
-        display: 'flex', alignItems: 'center', gap: 12
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between'
       }}>
-        <span style={{ fontWeight: 600, fontSize: 15 }}>
-          {alcaldia} — comparativa satelital
-        </span>
-        <span style={{
-          fontSize: 12, padding: '2px 10px', borderRadius: 20,
-          background: perdida ? '#fef2f2' : '#f0fdf4',
-          color: perdida ? '#991b1b' : '#166534', fontWeight: 500
-        }}>
-          {perdida ? '▼' : '▲'} {Math.abs(delta_pct).toFixed(1)}% bosque
-        </span>
+        {/* Lado Izquierdo: Título y Badge */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <span style={{ fontWeight: 600, fontSize: 15 }}>
+            {alcaldia} — comparativa satelital
+          </span>
+          <span style={{
+            fontSize: 12, padding: '2px 10px', borderRadius: 20,
+            background: perdida ? '#fef2f2' : '#f0fdf4',
+            color: perdida ? '#991b1b' : '#166534', fontWeight: 500
+          }}>
+            {perdida ? '▼' : '▲'} {Math.abs(delta_pct).toFixed(1)}% bosque
+          </span>
+        </div>
+
+        {/* Lado Derecho: Pestañas de Navegación y Botones de Descarga */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontSize: 13, fontWeight: 500 }}>
+          <div style={{ display: 'flex', gap: 16 }}>
+            <button
+              onClick={() => setVista('datos')}
+              style={{
+                background: 'none', border: 'none', cursor: 'pointer',
+                color: vista === 'datos' ? '#1b7837' : '#666',
+                borderBottom: vista === 'datos' ? '2px solid #1b7837' : '2px solid transparent',
+                paddingBottom: 4
+              }}
+            >
+              Datos
+            </button>
+            <button
+              onClick={() => setVista('imagenes')}
+              style={{
+                background: 'none', border: 'none', cursor: 'pointer',
+                color: vista === 'imagenes' ? '#1b7837' : '#666',
+                borderBottom: vista === 'imagenes' ? '2px solid #1b7837' : '2px solid transparent',
+                paddingBottom: 4
+              }}
+            >
+              Imágenes
+            </button>
+          </div>
+
+          <div style={{ display: 'flex', gap: 8, borderLeft: '1px solid #e0e0d8', paddingLeft: 20 }}>
+            <button
+              onClick={() => descargarCSV(alcaldia, comparativa)}
+              style={{
+                background: '#f5f5f0', border: '1px solid #d0d0c8', borderRadius: 6,
+                padding: '6px 12px', cursor: 'pointer', color: '#444', fontWeight: 600,
+                display: 'flex', alignItems: 'center', gap: 6
+              }}
+            >
+              📄 CSV
+            </button>
+            <button
+              onClick={() => descargarGeoJSON(alcaldia, puntosPerdida)}
+              style={{
+                background: '#f5f5f0', border: '1px solid #d0d0c8', borderRadius: 6,
+                padding: '6px 12px', cursor: 'pointer', color: '#444', fontWeight: 600,
+                display: 'flex', alignItems: 'center', gap: 6
+              }}
+            >
+              🗺️ GeoJSON
+            </button>
+          </div>
+        </div>
       </div>
 
+      {/* Contenedor Principal (Cambia según la pestaña seleccionada) */}
       <div style={{ flex: 1, display: 'flex' }}>
-        {png_comparativa_url ? (
+        {vista === 'imagenes' && png_comparativa_url ? (
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
             <img
               src={png_comparativa_url}
