@@ -1,11 +1,5 @@
 import ee
-from fastapi import APIRouter, HTTPException
-from app.knn import ClasificadorDeforestacion
-
-router = APIRouter()
-
-import ee
-import traceback # 1. Agregamos esta librería nativa de Python
+import traceback
 from fastapi import APIRouter, HTTPException
 from app.knn import ClasificadorDeforestacion
 
@@ -20,6 +14,20 @@ except Exception as e:
 def get_comparativa(alcaldia: str):
     try:
         clasificador = ClasificadorDeforestacion(alcaldia=alcaldia, anio_base=2016, anio_actual=2024)
+        
+        # 1. Descargamos la imagen base con sus bandas y el NDVI incorporado
+        imagen_base, area = clasificador.descargar_imagen_satelital(2016)
+        
+        # 2. Extraemos las firmas espectrales de los polígonos de control
+        #X_train, y_train = clasificador.generar_datos_entrenamiento(imagen_base)
+        X_train, y_train = clasificador.generar_datos_entrenamiento(2016)
+        
+        # 3. Entrenamos el clasificador de Scikit-Learn en tiempo real con datos de Google
+        print("\n" + "="*50)
+        clasificador.entrenar(X_train, y_train)
+        print("="*50 + "\n")
+
+        # Devolvemos los resultados esperados por el frontend
         resultados = clasificador.calcular_estadisticas() 
         
         return {
@@ -31,13 +39,12 @@ def get_comparativa(alcaldia: str):
             "png_comparativa_url": resultados.get("png_comparativa_url")
         }
     except Exception as e:
-        # 2. Imprimimos el error completo con pelos y señales en la terminal
         print(f"\n--- ERROR AL PROCESAR {alcaldia} ---")
         traceback.print_exc() 
         print("-----------------------------------\n")
         raise HTTPException(status_code=500, detail=f"Error procesando la imagen: {str(e)}")
 
-# ... (deja tu función get_perdida igual por ahora) ...
+
 @router.get("/perdida")
 def get_perdida(alcaldia: str):
     try:
